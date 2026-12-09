@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CITYPULSE — Астана</title>
+  <meta name="description" content="CITYPULSE — интеллектуальная платформа городского движения Астаны: маршруты, остановки, Smart Choice.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="home">
+  <div id="map" role="region" aria-label="Карта Астаны"></div>
+  <div class="map-shade" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="logo" href="#/" aria-label="CITYPULSE, на главную">
+      <svg class="logo-mark" viewBox="0 0 44 20" aria-hidden="true"><polyline points="0,11 11,11 15,3 21,18 26,7 29,11 44,11"/></svg>
+      <span>CITYPULSE</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#/" data-nav="home">Главная</a>
+      <a href="#/map" data-nav="map">Карта</a>
+      <a href="#/routes" data-nav="routes">Маршруты</a>
+      <a href="#/stops" data-nav="stops">Остановки</a>
+    </nav>
+    <div class="citychip" title="Время и погода в Астане (погода — демо)">
+      <span id="clock">--:--</span>
+      <span class="temp" id="temp"></span>
+    </div>
+  </header>
+
+  <!-- Главная -->
+  <section class="view view-home" data-view="home" aria-label="Главная">
+    <h1 class="hero-title">Твой город.<br>Твои возможности.</h1>
+    <p class="hero-sub">Три варианта поездки по Астане рядом — самый быстрый, самый простой и самый тёплый. Выбирай свой.</p>
+    <form class="search" data-form="home" novalidate></form>
+    <div class="examples">
+      <span class="examples-label">Например</span>
+      <button type="button" class="example" data-ex="khanshatyr>nurlyzhol">Хан Шатыр — Нурлы Жол</button>
+      <button type="button" class="example" data-ex="airport>enu">Аэропорт — ЕНУ</button>
+      <button type="button" class="example" data-ex="nu>saryarka">НУ — Сарыарка</button>
+    </div>
+    <p class="kz">CITYPULSE — жай карта емес, қаланы түсінудің жаңа тәсілі.</p>
+  </section>
+
+  <!-- Карта -->
+  <aside class="view view-map panel panel-right" data-view="map" aria-label="Слои карты">
+    <h2 class="panel-title">Карта города</h2>
+    <p class="panel-note"><span class="live-dot" aria-hidden="true"></span><span id="bus-count">0</span> автобусов сейчас на линиях</p>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" data-layer="lines" checked><span>Линии</span></label>
+      <label class="toggle"><input type="checkbox" data-layer="stops" checked><span>Остановки</span></label>
+      <label class="toggle"><input type="checkbox" data-layer="buses" checked><span>Автобусы онлайн</span></label>
+    </div>
+    <h3 class="panel-sub">Линии</h3>
+    <ul class="line-list" id="line-list"></ul>
+    <p class="demo-note">Демо-данные: остановки в реальных точках, линии и интервалы условные.</p>
+  </aside>
+
+  <!-- Маршруты -->
+  <aside class="view view-routes panel" data-view="routes" aria-label="Маршруты">
+    <h2 class="panel-title">Маршрут</h2>
+    <form class="search search-compact" data-form="routes" novalidate></form>
+    <div class="prefs" role="group" aria-label="Что для вас важно">
+      <span class="prefs-label">Мне важно</span>
+      <button type="button" class="chip" data-pref="time" aria-pressed="false">Успеть быстрее</button>
+      <button type="button" class="chip" data-pref="transfers" aria-pressed="false">Без пересадок</button>
+      <button type="button" class="chip" data-pref="walk" aria-pressed="false">Меньше идти</button>
+    </div>
+    <div id="results"></div>
+  </aside>
+
+  <!-- Остановки -->
+  <aside class="view view-stops panel" data-view="stops" aria-label="Остановки">
+    <h2 class="panel-title">Остановки</h2>
+    <div class="field field-solo">
+      <svg class="field-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
+      <input id="stop-query" type="search" placeholder="Найти остановку" aria-label="Найти остановку" autocomplete="off">
+    </div>
+    <div id="stop-detail"></div>
+    <ul class="stop-list" id="stop-list"></ul>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
